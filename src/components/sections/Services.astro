@@ -1,0 +1,88 @@
+---
+import {
+  Monitor,
+  ShoppingCart,
+  Code2,
+  Gauge,
+  ArrowRight,
+} from "lucide-astro";
+
+const services = [
+  {
+    icon: Monitor,
+    title: "Applications métier",
+    description:
+      "Des outils web conçus pour simplifier les processus internes et améliorer le travail des équipes.",
+  },
+  {
+    icon: ShoppingCart,
+    title: "Plateformes web",
+    description:
+      "Des plateformes modernes, rapides et intuitives adaptées à vos besoins et à vos utilisateurs.",
+  },
+  {
+    icon: Code2,
+    title: "Développement sur mesure",
+    description:
+      "Des solutions pensées spécifiquement pour votre activité avec une attention portée à la fiabilité et à la clarté.",
+  },
+  {
+    icon: Gauge,
+    title: "Optimisation & maintenance",
+    description:
+      "Amélioration des performances, corrections, évolutions et accompagnement technique durable.",
+  },
+];
+---
+
+<section data-reveal class="px-3 py-6 sm:px-5 sm:py-8 lg:py-10">
+  <div class="container-page rounded-[2.5rem] bg-white/55 px-6 py-16 shadow-sm backdrop-blur md:px-12">
+    <div class="grid gap-10 lg:grid-cols-[0.9fr_2fr] xl:gap-14">
+      <div>
+        <p class="mb-4 text-xs font-bold uppercase tracking-[0.3em] text-[var(--color-terracotta)]">
+          Ce que je fais
+        </p>
+
+        <h2 class="max-w-md text-4xl font-semibold leading-tight md:text-5xl">
+          Des outils digitauxconçu pour répondre à
+          <span class="text-[var(--color-terracotta)]">des besoins concrets.</span>
+        </h2>
+
+        <p class="mt-6 max-w-sm text-base leading-7 text-[var(--color-graphite)]/75">
+          Je conçois des solutions web modernes qui améliorent l’organisation, la communication et l’efficacité des équipes.
+        </p>
+      </div>
+
+      <div class="grid gap-8 sm:grid-cols-2 xl:grid-cols-4">
+        {services.map((service) => {
+          const Icon = service.icon;
+
+          return (
+            <article class="group rounded-3xl border border-[var(--color-sand)] bg-white/45 p-6 sm:border-l sm:bg-transparent xl:border-y-0 xl:border-r-0 xl:rounded-none">
+              <Icon
+                size={38}
+                class="mb-6 text-[var(--color-terracotta)] transition group-hover:-translate-y-1"
+              />
+
+              <h3 class="text-lg font-bold leading-snug">
+                {service.title}
+              </h3>
+
+              <p class="mt-4 text-sm leading-6 text-[var(--color-graphite)]/70">
+                {service.description}
+              </p>
+
+              <a
+                href="/services"
+                class="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-[var(--color-terracotta)]"
+              >
+                En savoir plus
+                <ArrowRight size={15} />
+              </a>
+            </article>
+          );
+        })}
+      </div>
+    </div>
+  </div>
+</section>

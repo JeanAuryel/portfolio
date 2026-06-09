@@ -1,0 +1,66 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { getCollection, render } from "astro:content";
+import { ArrowLeft } from "lucide-astro";
+
+export async function getStaticPaths() {
+  const projects = await getCollection("projects");
+
+  return projects.map((project) => ({
+    params: { slug: project.data.slug },
+    props: { project },
+  }));
+}
+
+const { project } = Astro.props;
+const { Content } = await render(project);
+---
+
+<BaseLayout
+  title={`${project.data.title} — Projet`}
+  description={project.data.description}
+>
+  <section class="px-5 pt-36 pb-20">
+    <div class="container-page">
+      <a
+        href="/projets"
+        class="mb-10 inline-flex items-center gap-2 text-sm font-bold text-[var(--color-terracotta)]"
+      >
+        <ArrowLeft size={16} />
+        Retour aux projets
+      </a>
+
+      <p class="mb-4 text-xs font-bold uppercase tracking-[0.3em] text-[var(--color-terracotta)]">
+        {project.data.category}
+      </p>
+
+      <h1 class="max-w-5xl text-5xl font-semibold leading-tight md:text-7xl">
+        {project.data.title}
+      </h1>
+
+      <p class="mt-8 max-w-3xl text-lg leading-8 text-[var(--color-graphite)]/75">
+        {project.data.description}
+      </p>
+
+      <div class="mt-8 flex flex-wrap gap-2">
+        {project.data.stack.map((tech) => (
+          <span class="rounded-full border border-black/10 bg-white px-4 py-2 text-sm font-medium">
+            {tech}
+          </span>
+        ))}
+      </div>
+
+      <div class="mt-14 overflow-hidden rounded-[2.5rem] bg-white shadow-sm">
+        <img
+          src={project.data.image}
+          alt={project.data.title}
+          class="w-full object-cover"
+        />
+      </div>
+
+      <article class="prose prose-lg mt-16 max-w-3xl prose-p:leading-8 prose-headings:text-[var(--color-graphite)]">
+        <Content />
+      </article>
+    </div>
+  </section>
+</BaseLayout>

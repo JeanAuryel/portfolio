@@ -1,0 +1,21 @@
+---
+const {
+  href = "#",
+  variant = "primary",
+  label,
+} = Astro.props;
+
+const variants = {
+  primary:
+    "bg-[var(--color-terracotta)] text-white hover:bg-[var(--color-petrol)]",
+  secondary:
+    "border border-[var(--color-terracotta)] text-[var(--color-terracotta)] hover:bg-[var(--color-terracotta)] hover:text-white",
+};
+---
+
+<a
+  href={href}
+  class={`inline-flex rounded-full px-6 py-4 text-sm font-semibold transition ${variants[variant]}`}
+>
+  {label}
+</a>

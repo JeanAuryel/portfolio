@@ -1,0 +1,159 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { getCollection } from "astro:content";
+import { ArrowRight } from "lucide-astro";
+
+const projects = await getCollection("projects");
+
+const sortedProjects = projects.sort(
+  (a, b) => a.data.order - b.data.order
+);
+
+const businessProjects = sortedProjects.filter(
+  (project) => project.data.category !== "Expérience web créative"
+);
+
+const creativeProjects = sortedProjects.filter(
+  (project) => project.data.category === "Expérience web créative"
+);
+---
+
+<BaseLayout
+  title="Projets — Jean-Auryel Akinotcho"
+  description="Une sélection de projets conçus autour de besoins réels : applications métier, outils professionnels et expériences web modernes."
+>
+  <section class="px-5 pt-36 pb-16">
+    <div class="container-page">
+      <p class="mb-4 text-xs font-bold uppercase tracking-[0.3em] text-[var(--color-terracotta)]">
+        Projets
+      </p>
+
+      <h1 class="max-w-5xl text-5xl font-semibold leading-tight md:text-7xl">
+        Des outils digitaux conçus pour répondre à des besoins concrets.
+      </h1>
+
+      <p class="mt-8 max-w-3xl text-lg leading-8 text-[var(--color-graphite)]/75">
+        Chaque projet présenté ici répond à une problématique réelle :
+        organisation, productivité, expérience utilisateur ou optimisation des workflows.
+      </p>
+    </div>
+  </section>
+
+  <section class="px-5 py-8">
+    <div class="container-page">
+      <div class="mb-14">
+        <p class="mb-4 text-xs font-bold uppercase tracking-[0.3em] text-[var(--color-terracotta)]">
+          Solutions digitales & outils métier
+        </p>
+
+        <h2 class="max-w-3xl text-4xl font-semibold leading-tight md:text-5xl">
+          Des solutions pensées pour être utiles, fiables et agréables à utiliser.
+        </h2>
+      </div>
+
+      <div class="grid gap-8 lg:grid-cols-2">
+        {businessProjects.map((project) => (
+          <article class="group overflow-hidden rounded-[2rem] border border-black/5 bg-white shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-2xl">
+            <div class="overflow-hidden">
+              <img
+                src={project.data.image}
+                alt={project.data.title}
+                class="aspect-[16/10] w-full object-cover transition duration-700 group-hover:scale-105"
+              />
+            </div>
+
+            <div class="p-7 md:p-8">
+              <span class="rounded-full bg-[var(--color-sand)] px-3 py-1 text-xs font-semibold">
+                {project.data.category}
+              </span>
+
+              <h3 class="mt-5 text-3xl font-semibold">
+                {project.data.title}
+              </h3>
+
+              <p class="mt-5 text-base leading-8 text-[var(--color-graphite)]/75">
+                {project.data.description}
+              </p>
+
+              <div class="mt-6 flex flex-wrap gap-2">
+                {project.data.stack.map((tech) => (
+                  <span class="rounded-full border border-black/10 px-3 py-1 text-xs font-medium">
+                    {tech}
+                  </span>
+                ))}
+              </div>
+
+              <a
+                href={`/projets/${project.data.slug}`}
+                class="mt-8 inline-flex items-center gap-3 text-sm font-bold text-[var(--color-terracotta)]"
+              >
+                Voir le projet
+                <ArrowRight size={16} />
+              </a>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="px-5 py-8 pb-20">
+    <div class="container-page">
+      <div class="mb-14">
+        <p class="mb-4 text-xs font-bold uppercase tracking-[0.3em] text-[var(--color-terracotta)]">
+          Expériences web & direction créative
+        </p>
+
+        <h2 class="max-w-3xl text-4xl font-semibold leading-tight md:text-5xl">
+          Une approche visuelle pensée pour créer des expériences plus immersives.
+        </h2>
+      </div>
+
+      <div class="grid gap-8">
+        {creativeProjects.map((project) => (
+          <article class="group overflow-hidden rounded-[2rem] border border-black/5 bg-white shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-2xl">
+            <div class="grid lg:grid-cols-[1.1fr_0.9fr]">
+              <div class="overflow-hidden">
+                <img
+                  src={project.data.image}
+                  alt={project.data.title}
+                  class="h-full min-h-[320px] w-full object-cover transition duration-700 group-hover:scale-105"
+                />
+              </div>
+
+              <div class="flex flex-col justify-center p-7 md:p-10">
+                <span class="w-fit rounded-full bg-[var(--color-sand)] px-3 py-1 text-xs font-semibold">
+                  {project.data.category}
+                </span>
+
+                <h3 class="mt-5 text-3xl font-semibold">
+                  {project.data.title}
+                </h3>
+
+                <p class="mt-5 text-base leading-8 text-[var(--color-graphite)]/75">
+                  {project.data.description}
+                </p>
+
+                <div class="mt-6 flex flex-wrap gap-2">
+                  {project.data.stack.map((tech) => (
+                    <span class="rounded-full border border-black/10 px-3 py-1 text-xs font-medium">
+                      {tech}
+                    </span>
+                  ))}
+                </div>
+
+                <a
+                  href={`/projets/${project.data.slug}`}
+                  class="mt-8 inline-flex items-center gap-3 text-sm font-bold text-[var(--color-terracotta)]"
+                >
+                  Voir le projet
+                  <ArrowRight size={16} />
+                </a>
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

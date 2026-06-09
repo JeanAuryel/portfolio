@@ -1,0 +1,60 @@
+---
+import ProjectCard from "../project/ProjectCard.astro";
+
+const projects = [
+  {
+    image: "/images/projects/kerhope.png",
+    category: "Plateforme web",
+    title: "Kerhope",
+    description:
+      "Plateforme pensée pour offrir une expérience fluide, moderne et centrée sur l’utilisateur avec une attention particulière portée à la clarté et à l’accessibilité.",
+  },
+  {
+    image: "/images/projects/jordanes-agency.png",
+    category: "Outil métier desktop",
+    title: "Jordanes'Agency",
+    description:
+      "Application desktop développée pour aider un community manager freelance à organiser ses tâches, suivre ses délais et centraliser son activité.",
+  },
+  {
+    image: "/images/projects/nursecare.png",
+    category: "Application métier",
+    title: "NurseCare",
+    description:
+      "Solution web conçue pour simplifier la gestion et améliorer l’expérience utilisateur dans un contexte lié au soin et à l’accompagnement.",
+  },
+];
+---
+
+<section data-reveal class="px-3 py-6 sm:px-5 sm:py-8 lg:py-10">
+  <div class="container-page">
+    <div class="mb-14 flex flex-col justify-between gap-6 md:flex-row md:items-end">
+      <div>
+        <p class="mb-4 text-xs font-bold uppercase tracking-[0.3em] text-[var(--color-terracotta)]">
+          Projets récents
+        </p>
+
+        <h2 class="max-w-2xl text-4xl font-semibold leading-tight md:text-5xl">
+          Une sélection de projets conçus autour de
+          <span class="text-[var(--color-terracotta)]">besoins réels.</span>
+        </h2>
+        <p class="mt-6 max-w-2xl text-lg leading-8 text-[var(--color-graphite)]/75">
+          Applications métier, outils professionnels et expériences web pensées pour être claires, utiles et agréables à utiliser au quotidien.
+        </p>
+      </div>
+
+      <a
+        href="/projets"
+        class="text-sm font-bold text-[var(--color-terracotta)]"
+      >
+        Voir tous les projets →
+      </a>
+    </div>
+
+    <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 lg:gap-8">
+      {projects.map((project) => (
+        <ProjectCard {...project} />
+      ))}
+    </div>
+  </div>
+</section>

@@ -1,0 +1,77 @@
+---
+const testimonials = [
+  {
+    content:
+      "Jean-Auryel a rapidement compris nos besoins et a développé une solution claire, fiable et agréable à utiliser au quotidien.",
+    author: "Marion D.",
+    role: "Fondatrice — Harmonie Studio",
+  },
+  {
+    content:
+      "L’outil développé nous a permis de mieux organiser notre travail tout en simplifiant plusieurs tâches internes.",
+    author: "Thomas G.",
+    role: "CEO — Maison Paume",
+  },
+];
+
+const logos = [
+  "Harmonie",
+  "Maison Paume",
+  "Bloom",
+  "Atelier Noa",
+  "Lumière",
+];
+---
+
+<section data-reveal class="px-3 py-6 sm:px-5 sm:py-8 lg:py-10">
+  <div class="container-page">
+    <!-- header -->
+    <div class="mb-14">
+      <p
+        class="mb-4 text-xs font-bold uppercase tracking-[0.3em] text-[var(--color-terracotta)]"
+      >
+        Ils en parlent mieux que moi
+      </p>
+
+      <h2 class="max-w-3xl text-4xl font-semibold leading-tight md:text-5xl">
+        Des collaborations pensées pour durer.
+      </h2>
+    </div>
+
+    <!-- testimonials -->
+    <div class="grid gap-6 md:grid-cols-2 lg:gap-8">
+      {testimonials.map((testimonial) => (
+        <article
+          class="rounded-[1.75rem] border border-black/5 bg-white p-6 shadow-sm sm:p-8"
+        >
+          <div class="mb-6 text-5xl text-[var(--color-peach)]">“</div>
+
+          <p class="text-lg leading-8 text-[var(--color-graphite)]/80">
+            {testimonial.content}
+          </p>
+
+          <div class="mt-8">
+            <p class="font-semibold">{testimonial.author}</p>
+
+            <p class="mt-1 text-sm text-[var(--color-graphite)]/60">
+              {testimonial.role}
+            </p>
+          </div>
+        </article>
+      ))}
+    </div>
+
+    <!-- logos -->
+    <div
+      class="mt-14 flex flex-wrap items-center justify-center gap-x-12 gap-y-6 border-t border-black/5 pt-10"
+    >
+      {logos.map((logo) => (
+        <span
+          class="text-lg font-semibold tracking-wide text-[var(--color-graphite)]/40"
+        >
+          {logo}
+        </span>
+      ))}
+    </div>
+  </div>
+</section>

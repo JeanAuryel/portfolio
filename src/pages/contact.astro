@@ -1,0 +1,138 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { Mail, MapPin, Clock, ArrowRight } from "lucide-astro";
+
+const projectTypes = [
+  "Application web sur mesure",
+  "Plateforme web",
+  "Outil métier",
+  "Application desktop",
+  "Refonte ou amélioration",
+  "Maintenance / évolution",
+  "Autre",
+];
+---
+
+<BaseLayout
+  title="Contact — Jean-Auryel Akinotcho"
+  description="Discutons de votre projet web, application métier, plateforme ou outil digital sur mesure."
+>
+  <section class="px-5 pt-44 pb-16 md:pt-48 lg:pt-52">
+    <div class="container-page grid gap-12 lg:grid-cols-[0.9fr_1.1fr]">
+      <div>
+        <p class="mb-5 text-xs font-bold uppercase tracking-[0.35em] text-[var(--color-terracotta)]">
+          Contact
+        </p>
+
+        <h1 class="max-w-4xl text-5xl font-semibold leading-tight md:text-7xl">
+          Parlons de votre besoin, de votre idée ou de votre projet.
+        </h1>
+
+        <p class="mt-8 max-w-2xl text-lg leading-8 text-[var(--color-graphite)]/75">
+          Vous avez besoin d’un site, d’une plateforme, d’un outil métier ou d’une solution digitale plus spécifique ?
+          Échangeons simplement pour voir comment transformer votre besoin en solution claire, utile et adaptée.
+        </p>
+
+        <div class="mt-10 grid gap-4">
+          <div class="flex items-start gap-4 rounded-[1.5rem] bg-white p-5 shadow-sm">
+            <Mail class="mt-1 text-[var(--color-terracotta)]" size={22} />
+            <div>
+              <p class="font-bold">Email</p>
+              <a
+                href="mailto:auryel92@gmail.com"
+                class="text-[var(--color-graphite)]/70 hover:text-[var(--color-terracotta)]"
+              >
+                auryel92@gmail.com
+              </a>
+            </div>
+          </div>
+
+          <div class="flex items-start gap-4 rounded-[1.5rem] bg-white p-5 shadow-sm">
+            <MapPin class="mt-1 text-[var(--color-terracotta)]" size={22} />
+            <div>
+              <p class="font-bold">Localisation</p>
+              <p class="text-[var(--color-graphite)]/70">
+                France · Disponible à distance
+              </p>
+            </div>
+          </div>
+
+          <div class="flex items-start gap-4 rounded-[1.5rem] bg-white p-5 shadow-sm">
+            <Clock class="mt-1 text-[var(--color-terracotta)]" size={22} />
+            <div>
+              <p class="font-bold">Disponibilité</p>
+              <p class="text-[var(--color-graphite)]/70">
+                Ouvert aux projets freelance, collaborations et opportunités professionnelles.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="rounded-[2.5rem] bg-white p-6 shadow-sm md:p-8">
+        <h2 class="text-3xl font-semibold">
+          Décrivez votre projet
+        </h2>
+
+        <p class="mt-3 text-sm leading-7 text-[var(--color-graphite)]/70">
+          Quelques informations suffisent pour démarrer une première discussion.
+        </p>
+
+        <form class="mt-8 grid gap-5" action="mailto:auryel92@gmail.com" method="post" enctype="text/plain">
+          <div class="grid gap-5 md:grid-cols-2">
+            <label class="grid gap-2 text-sm font-semibold">
+              Nom
+              <input
+                name="name"
+                type="text"
+                placeholder="Votre nom"
+                class="rounded-xl border border-black/10 bg-[var(--color-cream)] px-4 py-3 outline-none transition focus:border-[var(--color-terracotta)]"
+              />
+            </label>
+
+            <label class="grid gap-2 text-sm font-semibold">
+              Email
+              <input
+                name="email"
+                type="email"
+                placeholder="votre@email.com"
+                class="rounded-xl border border-black/10 bg-[var(--color-cream)] px-4 py-3 outline-none transition focus:border-[var(--color-terracotta)]"
+              />
+            </label>
+          </div>
+
+          <label class="grid gap-2 text-sm font-semibold">
+            Type de projet
+            <select
+              name="projectType"
+              class="rounded-xl border border-black/10 bg-[var(--color-cream)] px-4 py-3 outline-none transition focus:border-[var(--color-terracotta)]"
+            >
+              <option value="">Sélectionner une option</option>
+              {projectTypes.map((type) => (
+                <option value={type}>{type}</option>
+              ))}
+            </select>
+          </label>
+
+          <label class="grid gap-2 text-sm font-semibold">
+            Message
+            <textarea
+              name="message"
+              rows="7"
+              placeholder="Expliquez brièvement votre besoin, votre contexte ou votre idée..."
+              class="resize-none rounded-xl border border-black/10 bg-[var(--color-cream)] px-4 py-3 outline-none transition focus:border-[var(--color-terracotta)]"
+            ></textarea>
+          </label>
+
+          <button
+            type="submit"
+            class="inline-flex items-center justify-center gap-3 rounded-xl bg-[var(--color-terracotta)] px-6 py-4 text-sm font-bold text-white transition hover:bg-[var(--color-petrol)]"
+          >
+            Envoyer le message
+            <ArrowRight size={16} />
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

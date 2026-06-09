@@ -1,0 +1,21 @@
+---
+const { eyebrow, title, description } = Astro.props;
+---
+
+<div class="mx-auto mb-12 max-w-3xl text-center">
+  {eyebrow && (
+    <p class="mb-3 text-sm font-bold uppercase tracking-[0.3em] text-[var(--color-terracotta)]">
+      {eyebrow}
+    </p>
+  )}
+
+  <h2 class="text-4xl font-semibold md:text-5xl">
+    {title}
+  </h2>
+
+  {description && (
+    <p class="mt-5 text-lg leading-8 opacity-75">
+      {description}
+    </p>
+  )}
+</div>

@@ -1,0 +1,369 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import SplitSection from "../components/sections/SplitSection.astro";
+import FloatingCards from "../components/ui/FloatingCards.astro";
+import ServiceCard from "../components/ui/ServiceCard.astro";
+import TechnologyCard from "../components/ui/TechnologyCard.astro";
+import FeatureSection from "../components/sections/FeatureSection.astro";
+import ProcessTimeline from "../components/ui/ProcessTimeline.astro";
+import CallToAction from "../components/sections/CallToAction.astro";
+
+const services = [
+  {
+    title: "Développement d'applications web sur mesure",
+    description: "Des outils conçus autour de vos processus et de vos usages.",
+    items: [
+      "Applications métier",
+      "Tableaux de bord",
+      "Outils internes",
+      "Portails utilisateurs",
+      "Espaces d'administration",
+    ],
+  },
+  {
+    title: "Conception de plateformes web",
+    description:
+      "Des plateformes pensées pour centraliser l'information et faciliter les échanges.",
+    items: [
+      "Sites institutionnels",
+      "Plateformes associatives",
+      "Espaces membres",
+      "Portails d'information",
+      "Solutions collaboratives",
+    ],
+  },
+  {
+    title: "Refonte et amélioration d'interfaces",
+    description:
+      "Des interfaces plus claires, plus rapides et plus agréables à utiliser.",
+    items: [
+      "Expérience utilisateur",
+      "Responsive mobile",
+      "Accessibilité",
+      "Parcours utilisateurs",
+      "Optimisation des usages",
+    ],
+  },
+  {
+    title: "Applications desktop professionnelles",
+    description:
+      "Des outils adaptés aux contraintes terrain et aux usages métier.",
+    items: [
+      "Applications Electron",
+      "Fonctionnement hors ligne",
+      "Synchronisation",
+      "Logiciels métier",
+      "Outils internes",
+    ],
+  },
+  {
+    title: "Maintenance et évolution",
+    description:
+      "Un accompagnement pour faire évoluer durablement vos outils.",
+    items: [
+      "Corrections de bugs",
+      "Optimisations",
+      "Mises à jour",
+      "Ajout de fonctionnalités",
+      "Support technique",
+    ],
+  },
+];
+
+const steps = [
+  {
+    title: "Comprendre",
+    description:
+      "Identifier les besoins réels, les objectifs du projet et les contraintes des utilisateurs.",
+  },
+  {
+    title: "Structurer",
+    description:
+      "Définir une solution claire, adaptée au contexte et pensée autour des usages prioritaires.",
+  },
+  {
+    title: "Construire",
+    description:
+      "Développer progressivement une solution robuste, maintenable et adaptée aux évolutions futures.",
+  },
+  {
+    title: "Valider",
+    description:
+      "Tester, ajuster et optimiser l’expérience afin de garantir un résultat fluide et cohérent.",
+  },
+  {
+    title: "Faire évoluer",
+    description:
+      "Accompagner la solution dans le temps avec des améliorations, corrections et nouvelles fonctionnalités.",
+  },
+];
+
+const technicalExpertises = [
+  {
+    title: "Frontend",
+    description:
+      "Création d’interfaces modernes, rapides et adaptées aux usages quotidiens.",
+    technologies: [
+      {
+        name: "Astro",
+        icon: "/icons/astro.svg",
+      },
+      {
+        name: "Angular",
+        icon: "/icons/angular.svg",
+      },
+      {
+        name: "Vue.js",
+        icon: "/icons/vuejs.svg",
+      },
+    ],
+  },
+
+  {
+    title: "Backend",
+    description:
+      "Conception d’APIs et de logique métier robustes.",
+    technologies: [
+      {
+        name: "Node.js",
+        icon: "/icons/nodejs.svg",
+      },
+      {
+        name: "NestJS",
+        icon: "/icons/nestjs.svg",
+      },
+    ],
+  },
+
+  {
+    title: "Desktop",
+    description:
+      "Applications métier adaptées aux contraintes terrain.",
+    technologies: [
+      {
+        name: "Electron",
+        icon: "/icons/electron.svg",
+      },
+      {
+        name: "JetBrains",
+        icon: "/icons/jetbrains.svg",
+      },
+    ],
+  },
+
+  {
+    title: "Bases de données",
+    description:
+      "Structuration et exploitation des données.",
+    technologies: [
+      {
+        name: "MySQL",
+        icon: "/icons/mysql.svg",
+      },
+      {
+        name: "PostgreSQL",
+        icon: "/icons/postgresql.svg",
+      },
+    ],
+  },
+];
+
+const currentAndFuture = [
+  {
+    title: "Expertise actuelle",
+    items: ["Astro", "Angular", "Vue.js", "Node.js", "NestJS", "Electron", "JetBrains"],
+  },
+  {
+    title: "En exploration",
+    items: ["Python", "Automatisation", "Machine Learning", "MLOps", "Data Engineering"],
+  },
+];
+---
+
+<BaseLayout
+  title="Services — Jean-Auryel Akinotcho"
+  description="Applications métier, plateformes web, interfaces utilisateur et outils desktop conçus autour de besoins réels."
+>
+  <SplitSection
+    eyebrow="Services"
+    title="Des solutions numériques conçues autour de besoins réels."
+    description="J’accompagne entreprises, associations et indépendants dans la conception d’outils et de plateformes pensés pour simplifier le quotidien, améliorer l’organisation et offrir une expérience utilisateur claire et efficace."
+  >
+    <div class="flex flex-col gap-3 sm:flex-row">
+      <a
+        href="/contact"
+        class="inline-flex justify-center rounded-xl bg-[var(--color-terracotta)] px-6 py-4 text-sm font-bold text-white transition hover:bg-[var(--color-petrol)]"
+      >
+        Parler de mon projet
+      </a>
+
+      <a
+        href="/projets"
+        class="inline-flex justify-center rounded-xl border border-[var(--color-terracotta)] px-6 py-4 text-sm font-bold text-[var(--color-terracotta)] transition hover:bg-white"
+      >
+        Voir mes projets
+      </a>
+    </div>
+
+    <Fragment slot="visual">
+      <div class="relative overflow-hidden rounded-[2.5rem] bg-[var(--color-cream)] shadow-sm">
+        <img
+          src="/images/ui/services-concept.png"
+          alt="Du besoin utilisateur au produit digital final"
+          class="h-[460px] w-full object-cover object-center md:h-[560px]"
+        />
+
+        <div class="absolute inset-0 bg-gradient-to-l from-transparent via-[var(--color-cream)]/10 to-[var(--color-cream)]/70"></div>
+      </div>
+    </Fragment>
+  </SplitSection>
+
+  <FeatureSection
+    eyebrow="Approche"
+    title="La technologie n’a de valeur que lorsqu’elle répond à un besoin concret."
+    description="Avant d’écrire une seule ligne de code, je cherche à comprendre les utilisateurs, leurs contraintes et leurs objectifs. Chaque projet est pensé comme une solution adaptée à un contexte réel plutôt qu’une simple démonstration technique."
+    image="/images/ui/services-concept.png"
+    imageAlt="Concept UX allant de l’idée au produit final"
+  />
+
+  <section class="px-5 py-8">
+    <div class="container-page">
+      <div class="mb-12">
+        <p class="mb-4 text-4xl font-bold uppercase tracking-[0.3em] text-[var(--color-terracotta)]">
+          Ce que je propose
+        </p>
+
+        <h2 class="max-w-3xl font-semibold text-xl leading-tight md:text-xl">
+          Des services conçus pour répondre à des besoins concrets.
+        </h2>
+      </div>
+
+      <div class="grid gap-6 md:grid-cols-2">
+        {services.slice(0, 4).map((service) => (
+          <ServiceCard {...service} />
+        ))}
+      </div>
+
+      <div class="mt-6">
+        <ServiceCard {...services[4]} />
+      </div>
+    </div>
+  </section>
+
+<section class="px-5 py-10">
+  <div class="container-page overflow-hidden rounded-[2.5rem] bg-[var(--color-petrol)] p-6 text-white md:p-10 lg:p-12">
+    <div class="grid gap-12 lg:grid-cols-[0.85fr_1.15fr]">
+      <div class="flex flex-col justify-between">
+        <div>
+          <p class="mb-4 text-4xl font-bold uppercase tracking-[0.3em] text-[var(--color-peach)]">
+            Méthode
+          </p>
+
+          <h2 class="max-w-xl leading-tight md:text-5xl">
+            Une méthode simple, claire et orientée utilisateur.
+          </h2>
+
+          <p class="mt-6 max-w-md text-lg leading-8 text-white/75">
+            J’avance avec une approche progressive, centrée sur la compréhension du besoin, la clarté de la solution et la qualité de l’expérience finale.
+          </p>
+        </div>
+
+        <div class="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-1">
+          <div class="rounded-[1.5rem] border border-white/10 bg-white/10 p-5 backdrop-blur">
+            <p class="text-sm font-bold text-[var(--color-peach)]">
+              Approche centrée utilisateur
+            </p>
+            <p class="mt-2 text-sm leading-6 text-white/70">
+              Comprendre les usages avant de choisir les technologies.
+            </p>
+          </div>
+
+          <div class="rounded-[1.5rem] border border-white/10 bg-white/10 p-5 backdrop-blur">
+            <p class="text-sm font-bold text-[var(--color-peach)]">
+              Simplicité et clarté
+            </p>
+            <p class="mt-2 text-sm leading-6 text-white/70">
+              Créer des outils faciles à utiliser et à maintenir.
+            </p>
+          </div>
+
+          <div class="rounded-[1.5rem] border border-white/10 bg-white/10 p-5 backdrop-blur sm:col-span-2 lg:col-span-1">
+            <p class="text-sm font-bold text-[var(--color-peach)]">
+              Collaboration
+            </p>
+            <p class="mt-2 text-sm leading-6 text-white/70">
+              Construire la solution avec le client, pas seulement pour le client.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="rounded-[2rem] bg-[var(--color-cream)] p-4 text-[var(--color-graphite)] md:p-6">
+        <ProcessTimeline steps={steps} />
+      </div>
+    </div>
+  </div>
+</section>
+
+  <section class="px-5 py-8">
+    <div class="container-page">
+      <div class="mb-12">
+        <p class="mb-4 text-4xl font-bold uppercase tracking-[0.3em] text-[var(--color-terracotta)]">
+          Expertises techniques
+        </p>
+
+        <h2 class="max-w-3xl font-semibold leading-tight md:text-xl">
+          Des compétences organisées autour des besoins du projet.
+        </h2>
+
+        <p class="mt-6 max-w-2xl text-lg leading-8 text-[var(--color-graphite)]/75">
+          Les technologies sont choisies en fonction du contexte : interface, logique métier, données, performance, fonctionnement local ou évolutivité.
+        </p>
+      </div>
+
+      <div class="grid gap-6 lg:grid-cols-2">
+        {technicalExpertises.map((expertise) => (
+          <TechnologyCard {...expertise} />
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="px-5 py-8">
+    <div class="container-page overflow-hidden rounded-[2.5rem] bg-[var(--color-petrol)] p-8 text-white md:p-12">
+      <div class="grid gap-10 lg:grid-cols-[0.9fr_1.1fr]">
+        <div>
+          <p class="mb-4 max-w-4xl self-center text-4xl font-bold uppercase tracking-[0.3em] text-[var(--color-terracotta)]">
+            Aujourd’hui & demain
+          </p>
+
+          <h2 class="max-w-xl font-semibold leading-tight md:text-xl">
+            Une expertise actuelle solide, avec une trajectoire vers la donnée et l’IA.
+          </h2>
+
+          <p class="mt-6 max-w-xl text-lg leading-8 text-white/75">
+            Je me spécialise aujourd’hui dans le développement de solutions web et d’outils métier. En parallèle, je développe progressivement mes compétences autour de la donnée, de l’automatisation et des systèmes intelligents.
+          </p>
+        </div>
+
+        <div class="grid gap-6 sm:grid-cols-2">
+          {currentAndFuture.map((group) => (
+            <div class="rounded-[2rem] border border-white/10 bg-white/10 p-6 backdrop-blur">
+              <h3 class="text-xl font-semibold">{group.title}</h3>
+
+              <div class="mt-6 flex flex-wrap gap-2">
+                {group.items.map((item) => (
+                  <span class="rounded-full bg-white/10 px-3 py-1 text-xs font-semibold text-white/85">
+                    {item}
+                  </span>
+                ))}
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <CallToAction />
+</BaseLayout>
