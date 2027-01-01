@@ -9,9 +9,6 @@ gallery:
     alt: "Écran d’accueil de Koniyusha : créer un salon ou rejoindre une partie avec un code"
   - src: "/images/projects/koniyusha-profil.webp"
     alt: "Écran de profil de Koniyusha : choix de l’avatar parmi six personnages d’Irókò"
-  - src: "/images/projects/koniyusha-iroko.webp"
-    alt: "Irókò, l’Arbre-Monde, avec des mondes suspendus à ses branches"
-    wide: true
 url: "https://koniyusha.onrender.com"
 urlLabel: "Jouer en ligne"
 downloadUrl: "https://github.com/JeanAuryel/portfolio/releases/download/koniyusha/koniyusha.apk"
