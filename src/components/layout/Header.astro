@@ -10,8 +10,8 @@ const navItems = [
 ];
 ---
 
-<header class="fixed left-0 top-0 z-50 w-full px-4 pt-4">
-  <div class="mx-auto flex max-w-7xl items-center justify-between rounded-full bg-[var(--color-cream)]/80 px-5 py-3 shadow-sm backdrop-blur-md">
+<header class="pointer-events-none fixed left-0 top-0 z-50 w-full px-4 pt-4">
+  <div class="pointer-events-auto mx-auto flex max-w-7xl items-center justify-between rounded-full bg-[var(--color-cream)]/80 px-5 py-3 shadow-sm backdrop-blur-md">
     <a href="/" class="text-3xl font-semibold italic text-[var(--color-terracotta)]">
       Jean-Auryel.
     </a>
@@ -78,6 +78,7 @@ const navItems = [
     toggle.setAttribute("aria-expanded", String(!isOpen));
 
     menu?.classList.toggle("pointer-events-none", isOpen);
+    menu?.classList.toggle("pointer-events-auto", !isOpen);
     menu?.classList.toggle("opacity-0", isOpen);
     menu?.classList.toggle("translate-y-[-10px]", isOpen);
 
@@ -88,6 +89,7 @@ const navItems = [
   document.querySelectorAll("#mobile-menu a").forEach((link) => {
     link.addEventListener("click", () => {
       toggle?.setAttribute("aria-expanded", "false");
+      menu?.classList.remove("pointer-events-auto");
       menu?.classList.add("pointer-events-none", "opacity-0", "translate-y-[-10px]");
       menuIcon?.classList.remove("hidden");
       closeIcon?.classList.add("hidden");
