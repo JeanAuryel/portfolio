@@ -78,9 +78,9 @@ const projectTypes = [
           Quelques informations suffisent pour démarrer une première discussion.
         </p>
 
-        <form id="contact-form" class="mt-8 grid gap-5" action="https://formspree.io/f/mvgqvkyp" method="post">
-          <input type="hidden" name="_subject" value="[Portfolio] Nouvelle demande" />
-          <input type="text" name="_gotcha" class="hidden" tabindex="-1" autocomplete="off" aria-hidden="true" />
+        <form id="contact-form" name="contact" class="mt-8 grid gap-5" method="POST" data-netlify="true" netlify-honeypot="bot-field">
+          <input type="hidden" name="subject" value="Nouvelle demande depuis jean-auryel.dev" />
+          <input type="text" name="bot-field" class="hidden" tabindex="-1" autocomplete="off" aria-hidden="true" />
 
           <div class="grid gap-5 md:grid-cols-2">
             <label class="grid gap-2 text-sm font-semibold">
@@ -167,10 +167,14 @@ const projectTypes = [
     status.textContent = "Envoi en cours…";
 
     try {
-      const response = await fetch(form.action, {
+      const body = new URLSearchParams();
+      new FormData(form).forEach((value, key) => body.set(key, String(value)));
+      body.set("form-name", "contact");
+
+      const response = await fetch("/", {
         method: "POST",
-        headers: { Accept: "application/json" },
-        body: new FormData(form),
+        headers: { "Content-Type": "application/x-www-form-urlencoded" },
+        body: body.toString(),
       });
       if (!response.ok) throw new Error(String(response.status));
 
