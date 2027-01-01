@@ -87,6 +87,33 @@ const { Content } = await render(project);
       <article class="prose prose-lg mt-16 max-w-3xl prose-p:leading-8 prose-headings:text-[var(--color-graphite)]">
         <Content />
       </article>
+
+      {project.data.gallery.length > 0 && (
+        <div class="mt-16">
+          <h2 class="text-3xl font-semibold md:text-4xl">Aperçu</h2>
+
+          <div class="mt-8 grid grid-cols-2 gap-4 md:gap-6 lg:grid-cols-4">
+            {project.data.gallery.map((item) => (
+              <div
+                class:list={[
+                  "overflow-hidden rounded-[1.5rem] shadow-sm md:rounded-[2rem]",
+                  item.wide && "relative col-span-2 min-h-[240px]",
+                ]}
+              >
+                <img
+                  src={item.src}
+                  alt={item.alt}
+                  loading="lazy"
+                  class:list={[
+                    "w-full object-cover",
+                    item.wide ? "absolute inset-0 h-full" : "h-auto",
+                  ]}
+                />
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
     </div>
   </section>
 </BaseLayout>

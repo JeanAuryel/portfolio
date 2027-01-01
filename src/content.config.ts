@@ -12,6 +12,15 @@ const projects = defineCollection({
     category: z.string(),
     description: z.string(),
     image: z.string(),
+    gallery: z
+      .array(
+        z.object({
+          src: z.string(),
+          alt: z.string(),
+          wide: z.boolean().default(false),
+        })
+      )
+      .default([]),
     featured: z.boolean().default(false),
     creative: z.boolean().default(false),
     url: z.string().url().optional(),
