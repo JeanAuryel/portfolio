@@ -1,7 +1,7 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import { getCollection, render } from "astro:content";
-import { ArrowLeft, ArrowUpRight } from "lucide-astro";
+import { ArrowLeft, ArrowUpRight, Download } from "lucide-astro";
 
 export async function getStaticPaths() {
   const projects = await getCollection("projects");
@@ -50,16 +50,30 @@ const { Content } = await render(project);
         ))}
       </div>
 
-      {project.data.url && (
-        <a
-          href={project.data.url}
-          target="_blank"
-          rel="noopener noreferrer"
-          class="mt-8 inline-flex items-center gap-3 rounded-xl bg-[var(--color-terracotta)] px-7 py-4 text-sm font-bold text-white transition hover:bg-[var(--color-petrol)]"
-        >
-          Visiter le site
-          <ArrowUpRight size={18} />
-        </a>
+      {(project.data.url || project.data.downloadUrl) && (
+        <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:gap-4">
+          {project.data.url && (
+            <a
+              href={project.data.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center justify-center gap-3 rounded-xl bg-[var(--color-terracotta)] px-7 py-4 text-sm font-bold text-white transition hover:bg-[var(--color-petrol)]"
+            >
+              {project.data.urlLabel}
+              <ArrowUpRight size={18} />
+            </a>
+          )}
+
+          {project.data.downloadUrl && (
+            <a
+              href={project.data.downloadUrl}
+              class="inline-flex items-center justify-center gap-3 rounded-xl border border-[var(--color-terracotta)] bg-white/40 px-7 py-4 text-sm font-bold text-[var(--color-terracotta)] transition hover:bg-white"
+            >
+              {project.data.downloadLabel}
+              <Download size={18} />
+            </a>
+          )}
+        </div>
       )}
 
       <div class="mt-14 overflow-hidden rounded-[2.5rem] bg-white shadow-sm">
