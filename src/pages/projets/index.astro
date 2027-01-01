@@ -10,11 +10,11 @@ const sortedProjects = projects.sort(
 );
 
 const businessProjects = sortedProjects.filter(
-  (project) => project.data.category !== "Expérience web créative"
+  (project) => !project.data.creative
 );
 
 const creativeProjects = sortedProjects.filter(
-  (project) => project.data.category === "Expérience web créative"
+  (project) => project.data.creative
 );
 ---
 
@@ -101,11 +101,11 @@ const creativeProjects = sortedProjects.filter(
     <div class="container-page">
       <div class="mb-14">
         <p class="mb-4 text-xs font-bold uppercase tracking-[0.3em] text-[var(--color-terracotta)]">
-          Expériences web & direction créative
+          Jeux & projets créatifs
         </p>
 
         <h2 class="max-w-3xl text-4xl font-semibold leading-tight md:text-5xl">
-          Une approche visuelle pensée pour créer des expériences plus immersives.
+          Un terrain d’exploration pour le jeu, l’image et le récit.
         </h2>
       </div>
 

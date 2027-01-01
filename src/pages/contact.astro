@@ -78,13 +78,18 @@ const projectTypes = [
           Quelques informations suffisent pour démarrer une première discussion.
         </p>
 
-        <form class="mt-8 grid gap-5" action="mailto:auryel92@gmail.com" method="post" enctype="text/plain">
+        <form id="contact-form" class="mt-8 grid gap-5" action="https://formspree.io/f/mvgqvkyp" method="post">
+          <input type="hidden" name="_subject" value="[Portfolio] Nouvelle demande" />
+          <input type="text" name="_gotcha" class="hidden" tabindex="-1" autocomplete="off" aria-hidden="true" />
+
           <div class="grid gap-5 md:grid-cols-2">
             <label class="grid gap-2 text-sm font-semibold">
               Nom
               <input
                 name="name"
                 type="text"
+                required
+                autocomplete="name"
                 placeholder="Votre nom"
                 class="rounded-xl border border-black/10 bg-[var(--color-cream)] px-4 py-3 outline-none transition focus:border-[var(--color-terracotta)]"
               />
@@ -95,6 +100,8 @@ const projectTypes = [
               <input
                 name="email"
                 type="email"
+                required
+                autocomplete="email"
                 placeholder="votre@email.com"
                 class="rounded-xl border border-black/10 bg-[var(--color-cream)] px-4 py-3 outline-none transition focus:border-[var(--color-terracotta)]"
               />
@@ -119,6 +126,7 @@ const projectTypes = [
             <textarea
               name="message"
               rows="7"
+              required
               placeholder="Expliquez brièvement votre besoin, votre contexte ou votre idée..."
               class="resize-none rounded-xl border border-black/10 bg-[var(--color-cream)] px-4 py-3 outline-none transition focus:border-[var(--color-terracotta)]"
             ></textarea>
@@ -126,13 +134,46 @@ const projectTypes = [
 
           <button
             type="submit"
-            class="inline-flex items-center justify-center gap-3 rounded-xl bg-[var(--color-terracotta)] px-6 py-4 text-sm font-bold text-white transition hover:bg-[var(--color-petrol)]"
+            class="inline-flex items-center justify-center gap-3 rounded-xl bg-[var(--color-terracotta)] px-6 py-4 text-sm font-bold text-white transition hover:bg-[var(--color-petrol)] disabled:cursor-wait disabled:opacity-60"
           >
             Envoyer le message
             <ArrowRight size={16} />
           </button>
+
+          <p id="form-status" role="status" aria-live="polite" class="text-sm font-semibold"></p>
         </form>
       </div>
     </div>
   </section>
 </BaseLayout>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>("#contact-form");
+  const status = document.querySelector<HTMLElement>("#form-status");
+  const button = form?.querySelector<HTMLButtonElement>("button[type='submit']");
+
+  form?.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    if (!status || !button) return;
+
+    button.disabled = true;
+    status.textContent = "Envoi en cours…";
+
+    try {
+      const response = await fetch(form.action, {
+        method: "POST",
+        headers: { Accept: "application/json" },
+        body: new FormData(form),
+      });
+      if (!response.ok) throw new Error(String(response.status));
+
+      form.reset();
+      status.textContent = "Merci, votre message est bien envoyé.";
+    } catch {
+      status.textContent =
+        "L’envoi n’a pas fonctionné. Écrivez-moi directement à auryel92@gmail.com.";
+    } finally {
+      button.disabled = false;
+    }
+  });
+</script>

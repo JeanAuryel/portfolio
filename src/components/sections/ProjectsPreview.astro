@@ -1,29 +1,11 @@
 ---
+import { getCollection } from "astro:content";
 import ProjectCard from "../project/ProjectCard.astro";
 
-const projects = [
-  {
-    image: "/images/projects/kerhope.png",
-    category: "Plateforme web",
-    title: "Kerhope",
-    description:
-      "Plateforme pensée pour offrir une expérience fluide, moderne et centrée sur l’utilisateur avec une attention particulière portée à la clarté et à l’accessibilité.",
-  },
-  {
-    image: "/images/projects/jordanes-agency.png",
-    category: "Outil métier desktop",
-    title: "Jordanes'Agency",
-    description:
-      "Application desktop développée pour aider un community manager freelance à organiser ses tâches, suivre ses délais et centraliser son activité.",
-  },
-  {
-    image: "/images/projects/nursecare.png",
-    category: "Application métier",
-    title: "NurseCare",
-    description:
-      "Solution web conçue pour simplifier la gestion et améliorer l’expérience utilisateur dans un contexte lié au soin et à l’accompagnement.",
-  },
-];
+const projects = (await getCollection("projects"))
+  .filter((project) => project.data.featured)
+  .sort((a, b) => a.data.order - b.data.order)
+  .slice(0, 3);
 ---
 
 <section data-reveal class="px-3 py-6 sm:px-5 sm:py-8 lg:py-10">
@@ -53,7 +35,13 @@ const projects = [
 
     <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 lg:gap-8">
       {projects.map((project) => (
-        <ProjectCard {...project} />
+        <ProjectCard
+          image={project.data.image}
+          category={project.data.category}
+          title={project.data.title}
+          description={project.data.description}
+          href={`/projets/${project.data.slug}`}
+        />
       ))}
     </div>
   </div>

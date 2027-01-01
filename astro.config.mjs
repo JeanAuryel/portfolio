@@ -13,7 +13,7 @@ export default defineConfig({
     plugins: [tailwindcss()]
   },
 
-  site:"http://jean-auryel.dev",
+  site:"https://jean-auryel.dev",
 
   integrations: [mdx(), sitemap()]
 });

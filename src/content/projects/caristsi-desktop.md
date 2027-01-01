@@ -3,12 +3,12 @@ title: "CaristSI Desktop"
 slug: "caristsi-desktop"
 category: "Prototype applicatif desktop"
 description: "Projet desktop développé autour de problématiques logistiques et de gestion de colis en entrepôt. Projet actuellement en évolution."
-image: "/images/projects/caristsi-desktop.png"
+image: "/images/projects/caristsi-desktop.webp"
 featured: false
 status: "Projet en évolution"
 stack: ["Kotlin", "Compose Desktop", "MySQL"]
 tags: ["Desktop", "Logistique", "Kotlin"]
-order: 4
+order: 5
 ---
 
 CaristSI Desktop est un prototype applicatif conçu autour de problématiques logistiques et de gestion de colis en entrepôt.

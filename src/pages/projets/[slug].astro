@@ -1,7 +1,7 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import { getCollection, render } from "astro:content";
-import { ArrowLeft } from "lucide-astro";
+import { ArrowLeft, ArrowUpRight } from "lucide-astro";
 
 export async function getStaticPaths() {
   const projects = await getCollection("projects");
@@ -49,6 +49,18 @@ const { Content } = await render(project);
           </span>
         ))}
       </div>
+
+      {project.data.url && (
+        <a
+          href={project.data.url}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="mt-8 inline-flex items-center gap-3 rounded-xl bg-[var(--color-terracotta)] px-7 py-4 text-sm font-bold text-white transition hover:bg-[var(--color-petrol)]"
+        >
+          Visiter le site
+          <ArrowUpRight size={18} />
+        </a>
+      )}
 
       <div class="mt-14 overflow-hidden rounded-[2.5rem] bg-white shadow-sm">
         <img

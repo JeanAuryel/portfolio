@@ -1,5 +1,7 @@
 ---
-import { Github, Linkedin, Mail, Instagram } from "lucide-astro";
+import { Github, Linkedin, Mail } from "lucide-astro";
+
+const year = new Date().getFullYear();
 ---
 
 <footer class="px-5 pb-5 pt-8">
@@ -38,10 +40,10 @@ import { Github, Linkedin, Mail, Instagram } from "lucide-astro";
         <div>
           <p class="mb-4 text-sm font-bold text-white">Social</p>
           <div class="flex gap-3">
-            <a href="#" aria-label="LinkedIn" class="grid h-10 w-10 place-items-center rounded-full border border-white/15">
+            <a href="https://www.linkedin.com/in/jean-auryel-isma%C3%ABl-akinotcho-a60a0661" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" class="grid h-10 w-10 place-items-center rounded-full border border-white/15">
               <Linkedin size={18} />
             </a>
-            <a href="#" aria-label="GitHub" class="grid h-10 w-10 place-items-center rounded-full border border-white/15">
+            <a href="https://github.com/JeanAuryel" target="_blank" rel="noopener noreferrer" aria-label="GitHub" class="grid h-10 w-10 place-items-center rounded-full border border-white/15">
               <Github size={18} />
             </a>
             <a href="mailto:auryel92@gmail.com" aria-label="Email" class="grid h-10 w-10 place-items-center rounded-full border border-white/15">
@@ -53,8 +55,7 @@ import { Github, Linkedin, Mail, Instagram } from "lucide-astro";
     </div>
 
     <div class="flex flex-col justify-between gap-4 border-t border-white/10 px-6 py-6 text-sm text-white/50 md:flex-row md:px-12">
-      <p>© 2026 Jean-Auryel Akinotcho. Tous droits réservés.</p>
-      <p>Design chaleureux · Code propre · UX soignée</p>
+      <p>© {year} Jean-Auryel Akinotcho. Tous droits réservés.</p>
     </div>
   </div>
 </footer>
